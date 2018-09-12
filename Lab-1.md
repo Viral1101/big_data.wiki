@@ -27,6 +27,28 @@ Determine the average response time for a variety of Child Protective Services o
 ***
 ## Workflow:
 ### Facebook Friends
-1. Take the first line of the input file and split it into user and friend list using "->" as a delimiter
+_Mapper_
+1. Take the first line of the input file and split it into user and friend list using "->" as a delimiter.
 ![](https://github.com/Viral1101/big_data/blob/master/Lab%201/Facebook%20Friends/Documents/Screenshots/FriendsMapper-1.PNG)
-1. 
+1. Store the full friends list to be used for output later.
+![](https://github.com/Viral1101/big_data/blob/master/Lab%201/Facebook%20Friends/Documents/Screenshots/FriendsMapper-2.PNG)
+1. Split the friends list into a String array.
+![](https://github.com/Viral1101/big_data/blob/master/Lab%201/Facebook%20Friends/Documents/Screenshots/FriendsMapper-3.PNG)
+1. Combine the user with each individual friend in their friends list and ensure it is recorded in alphabetical order.
+![](https://github.com/Viral1101/big_data/blob/master/Lab%201/Facebook%20Friends/Documents/Screenshots/FriendsMapper-4.PNG)
+1. Map the user/friend combination to the full friends list.
+![](https://github.com/Viral1101/big_data/blob/master/Lab%201/Facebook%20Friends/Documents/Screenshots/FriendsMapper-5.PNG)
+
+![](https://github.com/Viral1101/big_data/blob/master/Lab%201/Facebook%20Friends/Documents/Screenshots/FriendsMapper.PNG)
+
+_Reducer_
+1. Instantiate an empty string, a counter, and two empty List<String> objects to store the two friends lists passed in by the Mapper.
+![](https://github.com/Viral1101/big_data/blob/master/Lab%201/Facebook%20Friends/Documents/Screenshots/FriendsReducer-1.PNG)
+1. Parse each friends list using the comma delimiter, and store in a List<String> object.
+![](https://github.com/Viral1101/big_data/blob/master/Lab%201/Facebook%20Friends/Documents/Screenshots/FriendsReducer-2.PNG)
+1. Ensure that both lists have at least one element, and iterate through both friends lists to identify common friends. Save any common friends to the previously instantiated String.
+![](https://github.com/Viral1101/big_data/blob/master/Lab%201/Facebook%20Friends/Documents/Screenshots/FriendsReducer-3.PNG)
+1. Format the results and write the output.
+![](https://github.com/Viral1101/big_data/blob/master/Lab%201/Facebook%20Friends/Documents/Screenshots/FriendsReducer-4.PNG)
+
+![](https://github.com/Viral1101/big_data/blob/master/Lab%201/Facebook%20Friends/Documents/Screenshots/FriendsReducer.PNG)
