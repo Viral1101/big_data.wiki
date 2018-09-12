@@ -94,7 +94,7 @@ _Input_
 The input must be formatted in the style: {user}->{user,user,user}.
 
 ### Average Response Time
-The input must have key information in the 3rd and 4th columns to create a unique identifier from other locations. The input must also have response time recorded as a number in the 5th column.
+The input must have key information in the 3rd and 4th columns to create a unique identifier from other locations. The input must also have response time recorded as a number in the 5th column. Column headers need to be removed, and, compared to the original data, response times need to be reformatted into numbers including recoding missing data into 0's.
 ***
 ## Discussion
 ### Facebook Friends
