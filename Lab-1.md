@@ -79,17 +79,12 @@ _Input_
 ![](https://github.com/Viral1101/big_data/blob/master/Lab%201/Facebook%20Friends/Documents/Screenshots/friends_input.PNG)
 [input.txt](https://github.com/Viral1101/big_data/blob/master/Lab%201/Facebook%20Friends/input/input.txt)
 
-_Output_
-![](https://github.com/Viral1101/big_data/blob/master/Lab%201/Facebook%20Friends/Documents/Screenshots/friends_output.PNG)
-
 ### Average Response Time
 _Input_
+
 ![Selection of the input csv](https://github.com/Viral1101/big_data/blob/master/Lab%201/Response%20Time/Documents/Screenshots/response_input.PNG)
 
 [input.csv](https://github.com/Viral1101/big_data/blob/master/Lab%201/Response%20Time/Documents/input/Child_Protective_Service_Reports_Accepted_by_State_Fiscal_Year__Response_Time_and_Type.csv)
-
-_Output_
-![](https://github.com/Viral1101/big_data/blob/master/Lab%201/Response%20Time/Documents/Screenshots/response_output.PNG)
 ***
 ## Limitations
 ### Facebook Friends
@@ -97,3 +92,17 @@ The input must be formatted in the style: {user}->{user,user,user}.
 
 ### Average Response Time
 The input must have key information in the 3rd and 4th columns to create a unique identifier from other locations. The input must also have response time recorded as a number in the 5th column.
+***
+## Discussion
+### Facebook Friends
+Using the provided input, the algorithm correctly matches the common elements in each user's friends list.
+_Output_
+
+![](https://github.com/Viral1101/big_data/blob/master/Lab%201/Facebook%20Friends/Documents/Screenshots/friends_output.PNG)
+
+### Average Response Time
+Using the provided input, average response times over various offices and regions over several years are calculated and comport with manual calculations.
+
+_Output_
+
+![](https://github.com/Viral1101/big_data/blob/master/Lab%201/Response%20Time/Documents/Screenshots/response_output.PNG)
