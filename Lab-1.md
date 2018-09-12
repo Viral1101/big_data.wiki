@@ -52,3 +52,48 @@ _Reducer_
 ![](https://github.com/Viral1101/big_data/blob/master/Lab%201/Facebook%20Friends/Documents/Screenshots/FriendsReducer-4.PNG)
 
 ![](https://github.com/Viral1101/big_data/blob/master/Lab%201/Facebook%20Friends/Documents/Screenshots/FriendsReducer.PNG)
+
+### Average Response Time
+_Mapper_
+1. Parse a line of CSV data and save the Region information, located in the 3rd column, and the Office information, located in the 4th column, together as a key.
+![](https://github.com/Viral1101/big_data/blob/master/Lab%201/Response%20Time/Documents/Screenshots/ResponseMapper-1.PNG)
+1. Save the Response time (in hours), located in the 5th column, to be the mapped value.
+![](https://github.com/Viral1101/big_data/blob/master/Lab%201/Response%20Time/Documents/Screenshots/ResponseMapper-2.PNG)
+1. Write the Mapper output as <(Region: Office), (Response Time)>
+![](https://github.com/Viral1101/big_data/blob/master/Lab%201/Response%20Time/Documents/Screenshots/ResponseMapper-3.PNG)
+
+![](https://github.com/Viral1101/big_data/blob/master/Lab%201/Response%20Time/Documents/Screenshots/ResponseMapper.PNG)
+
+_Reducer_
+1. Initialize a variable to count the values (except 0's as these are missing data), and to save the sum of each of the response times for each Region/Office combination.
+![](https://github.com/Viral1101/big_data/blob/master/Lab%201/Response%20Time/Documents/Screenshots/ResponseReducer-1.PNG)
+1. Calculate the average response time and write the Region/Office key with the Average value as output.
+![](https://github.com/Viral1101/big_data/blob/master/Lab%201/Response%20Time/Documents/Screenshots/ResponseReducer-2.PNG)
+
+![](https://github.com/Viral1101/big_data/blob/master/Lab%201/Response%20Time/Documents/Screenshots/ResponseReducer.PNG)
+***
+## Datasets
+### Facebook Friends
+_Input_
+
+![](https://github.com/Viral1101/big_data/blob/master/Lab%201/Facebook%20Friends/Documents/Screenshots/friends_input.PNG)
+[input.txt](https://github.com/Viral1101/big_data/blob/master/Lab%201/Facebook%20Friends/input/input.txt)
+
+_Output_
+![](https://github.com/Viral1101/big_data/blob/master/Lab%201/Facebook%20Friends/Documents/Screenshots/friends_output.PNG)
+
+### Average Response Time
+_Input_
+![Selection of the input csv](https://github.com/Viral1101/big_data/blob/master/Lab%201/Response%20Time/Documents/Screenshots/response_input.PNG)
+
+[input.csv](https://github.com/Viral1101/big_data/blob/master/Lab%201/Response%20Time/Documents/input/Child_Protective_Service_Reports_Accepted_by_State_Fiscal_Year__Response_Time_and_Type.csv)
+
+_Output_
+![](https://github.com/Viral1101/big_data/blob/master/Lab%201/Response%20Time/Documents/Screenshots/response_output.PNG)
+***
+## Limitations
+### Facebook Friends
+The input must be formatted in the style: {user}->{user,user,user}.
+
+### Average Response Time
+The input must have key information in the 3rd and 4th columns to create a unique identifier from other locations. The input must also have response time recorded as a number in the 5th column.
