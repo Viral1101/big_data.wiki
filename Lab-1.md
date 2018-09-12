@@ -99,7 +99,7 @@ The input must have key information in the 3rd and 4th columns to create a uniqu
 ***
 ## Discussion
 ### Facebook Friends
-Using the provided input, the algorithm correctly matches the common elements in each user's friends list.
+Using the provided input, the algorithm matches the common elements in each user's friends list. The output comports with the lists obtained manually.
 _Output_
 
 ![](https://github.com/Viral1101/big_data/blob/master/Lab%201/Facebook%20Friends/Documents/Screenshots/friends_output.PNG)
@@ -110,3 +110,6 @@ Using the provided input, average response times over various offices and region
 _Output_
 
 ![](https://github.com/Viral1101/big_data/blob/master/Lab%201/Response%20Time/Documents/Screenshots/response_output.PNG)
+***
+## References
+1. [https://hadoop.apache.org/docs/r1.2.1/mapred_tutorial.html#Overview](https://hadoop.apache.org/docs/r1.2.1/mapred_tutorial.html#Overview)
