@@ -27,6 +27,10 @@ Determine the average response time for a variety of Child Protective Services o
 ***
 ## Workflow:
 ### Facebook Friends
+
+_Process image_
+![](https://github.com/Viral1101/big_data/blob/master/Lab%201/Response%20Time/Documents/Screenshots/Untitled%20Diagram.png)
+
 _Mapper_
 1. Take the first line of the input file and split it into user and friend list using "->" as a delimiter.
 ![](https://github.com/Viral1101/big_data/blob/master/Lab%201/Facebook%20Friends/Documents/Screenshots/FriendsMapper-1.PNG)
