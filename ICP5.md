@@ -98,3 +98,5 @@ CREATE TABLE stockTbl(
 Using the jdbc connector, connect to the MySQL database and target the new table. Export the file located at the end of the partition directories.
 `sqoop export --connect jdbc:mysql://localhost/db1 --username root --password cloudera --table stockTbl --export-dir /user/hive/warehouse/stocks/market=NASDAQ/symbol=AAPL  -m 1
 `
+![](https://github.com/Viral1101/big_data/blob/master/ICP5/export.PNG)
+![](https://github.com/Viral1101/big_data/blob/master/ICP5/export2.PNG)
