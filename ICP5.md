@@ -63,3 +63,38 @@ GROUP BY market,symbol;
 ```
 ![](https://github.com/Viral1101/big_data/blob/master/ICP5/pattern.PNG)
 ***
+## Sqoop Export
+In order to export a table from Hive into MySQL, a table needs to be prepared sharing the same schema.
+
+The Hive schema:
+```SQL
+CREATE TABLE IF NOT EXISTS stocks (
+  date      STRING,
+  open      FLOAT, 
+  high      FLOAT,
+  low       FLOAT,
+  close     FLOAT,
+  volume    INT,
+  adj_close FLOAT
+)
+PARTITIONED BY (market STRING, symbol STRING)
+ROW FORMAT DELIMITED FIELDS TERMINATED BY ',';
+```
+
+The partitions are not stored in the table itself, but rather as a directory structure containing tables with associated data. Therefore, these columns can be ignored for a basic export.
+
+```SQL
+CREATE TABLE stockTbl(
+  stockDate      varchar(100),
+  openPrice      float,
+  highPrice      float,
+  lowPrice       float,
+  closePrice     float,
+  volume         int,
+  adj_closePrice float
+);
+```
+
+Using the jdbc connector, connect to the MySQL database and target the new table. Export the file located at the end of the partition directories.
+`sqoop export --connect jdbc:mysql://localhost/db1 --username root --password cloudera --table stockTbl --export-dir /user/hive/warehouse/stocks/market=NASDAQ/symbol=AAPL  -m 1
+`
