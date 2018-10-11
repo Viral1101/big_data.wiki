@@ -48,14 +48,14 @@ What percent of episodes per season were written, at least in part, by Jerry Sei
 ![](https://github.com/Viral1101/big_data/blob/master/Lab%202/Documentation/dave-seinfeld5.PNG)
 
 ### Vinay:
-
+> No information received at time of submission
 ***
 ## Solr
 ### Objectives: 
-
+> No information received at time of submission
 ### Workflow:
 Solr processing was completed by Vinay.
-
+> No information received at time of submission
 
 
 
@@ -63,5 +63,42 @@ Solr processing was completed by Vinay.
 ## Cassandra
 ### Objectives:
 
+Consider one the the provided use cases, develop a small data set, and perform a few queries on the data that address the use case.
+
 ### Workflow:
-Cassandra processing was completed by Dave.
+Cassandra processing was completed by Dave Walsh.
+
+### Dataset:
+A small data set was constructed consisting of user ID's, a list of classes taken or enrolled in, and a list of topics of interest selected by the user.
+
+![](https://github.com/Viral1101/big_data/blob/master/Lab%202/Documentation/cass-ctable.PNG)
+![](https://github.com/Viral1101/big_data/blob/master/Lab%202/Documentation/cass-table.PNG)
+
+### Use case:
+_A new course is being offered that is tagged by the interest 'data science', a list of users needs to be identified to that they can be notified of the new course availability._
+
+![](https://github.com/Viral1101/big_data/blob/master/Lab%202/Documentation/cass-c1.PNG)
+![](https://github.com/Viral1101/big_data/blob/master/Lab%202/Documentation/cass-q1.PNG)
+
+_How successfully is a particular course reaching students? This could play a role in deciding whether to continue offering the course or not._
+In order to address this scenario, an aggregate function had to be created. This comprises three separate functions: the state function, the final function, and the aggregate itself. The state function in this example looks through a list<text> to identify a given text within that list. If that text is identified, the first field of the state tuple is incremented. The second field of the state tuple is always incremented to keep track of the total fields.
+![](https://github.com/Viral1101/big_data/blob/master/Lab%202/Documentation/cass-f1.PNG)
+
+The final function takes the state tuple and performs the final arithmetic, dividing the first field by the second to obtain a percent.
+![](https://github.com/Viral1101/big_data/blob/master/Lab%202/Documentation/cass-f2.PNG)
+
+The aggregate portion pieces the first two functions together and sets the initial state of the tuple to (0,0).
+![](https://github.com/Viral1101/big_data/blob/master/Lab%202/Documentation/cass-f3.PNG)
+
+![](https://github.com/Viral1101/big_data/blob/master/Lab%202/Documentation/cass-q2.PNG)
+
+_What percentage of students interested in Biology have taken the R programming course? Perhaps other topics should be offered for them to like._
+![](https://github.com/Viral1101/big_data/blob/master/Lab%202/Documentation/cass-c3.PNG)
+![](https://github.com/Viral1101/big_data/blob/master/Lab%202/Documentation/cass-q3.PNG)
+
+***
+## Conclusion
+The query languages worked with in this exercise provide a familiar environment to those exposed to SQL previously. The freedom of Cassandra, for example, to not be limited to a relational style database through the use of column families provides an interesting platform where the schema doesn't need to be updated if more information needs to be added. The advantage of these technologies are that they can exist in a cluster environment and they are open source. This provides monetary advantages in that if more power is required, a node simply needs to be added, and there are no licensing requirements to use the software.
+
+Cassandra provided an interesting challenge in that it has a fairly limited selection of pre-defined functions. This does provide the flexibility of customized programming, but also requires a bit of a learning curve to initially get the hang of.
+
