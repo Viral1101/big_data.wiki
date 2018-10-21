@@ -58,7 +58,7 @@ val matrix1 = input1.zipWithIndex().flatMap{case (line,i) => line.split(" ").toL
       .groupByKey()
 ```
 ```
-(0,CompactBuffer((0,0), (1,1), (2,0))),(1,CompactBuffer((0,1), (1,0), (2,1)))
+(0,CompactBuffer((0,0), (1,1))),(1,CompactBuffer((0,1), (1,0)))
 ```
 
 The second matrix needs to be organized column-wise as ((col,row),number), and then strictly by column to allow for grouping the numbers by the column key.
@@ -79,7 +79,7 @@ The second matrix needs to be organized column-wise as ((col,row),number), and t
       .groupByKey()
 ```
 ```
-(0,CompactBuffer((0,2), (1,5), (2,8))),(2,CompactBuffer((0,4), (1,7), (2,10))),(1,CompactBuffer((0,3), (1,6), (2,9)))
+(0,CompactBuffer((0,2), (1,5))),(2,CompactBuffer((0,4), (1,7))),(1,CompactBuffer((0,3), (1,6)))
 ```
 
 Since the two matrices are organized row and column-wise, each row needs to be grouped with each column. This can be accomplished using a cartesian join. Since each element carries the row number (from Matrix 1) and the column number (from Matrix2) as the first element in each item (._1._1 and ._2._1), the resulting output can be assigned the correct output position (row,col) despite the shuffling that occurs in spark. The second element of each part of the RDD(._1._2 and ._2._2) contains two elements, the second of which is the number of interest. These need to be stored in a list so that they can be easily accessed to process the matrix multiplication function.
@@ -136,5 +136,5 @@ Continuing with the previous matrix3, the resulting output needs to be reorganiz
 
 ```
 5 6 7
-10 12 14
+2 3 4
 ```
