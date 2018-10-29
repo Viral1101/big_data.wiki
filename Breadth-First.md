@@ -26,3 +26,5 @@ def visit(graph:Map[Int,List[Int]], start:Int): List[List[Int]] =
 The list of nodes that have not yet been visited is added to the list of nodes that have been visited in the recursive call. This growing list is ultimately returned when there are no nodes that have not been visited. Since the list grew by adding items to the from of the list, it needs to be reversed to be in the correct order.
 
 Output is displayed as levels of nodes.
+
+Reference: codereview.stackexchange.com/questions/29699/bfs-and-dfs-in-scala
