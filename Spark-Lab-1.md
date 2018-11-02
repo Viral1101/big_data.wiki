@@ -71,7 +71,7 @@ Using dataframes, this can be done similarly to SQL in that the entry of the col
 ![](https://github.com/Viral1101/big_data/blob/master/Spark_Lab1/Documentation/host_winners.PNG)
 
 ### Is there a correlation between goals scored and attendance numbers?
-Dataframes have built in stat functions, which makes performing various math problems simple.
+Dataframes have built in stat functions, which makes performing various math problems simple. (See next question for result)
 ```scala
     //Is there a correlation between goals scored and attendance numbers?
     println(df.stat.corr("Goals","Attendance"))
@@ -114,7 +114,7 @@ Using dataframes, this can be accomplished by selecting the Host country where i
 ![](https://github.com/Viral1101/big_data/blob/master/Spark_Lab1/Documentation/nums.PNG)
 
 ### What percentage of World Cups has a host country placed?
-This is similar to the previous question but adds in a totaling step. The denominator for the RDD is obtained by mapping (1,1) for each item and reducing.
+This is similar to the previous question but adds in a totaling step. The denominator for the RDD is obtained by mapping (1,1) for each item and reducing. (See previous question for results)
 ```scala
     val totalCups: Long = df.select("Year").count()
     val percent: Double = hostPlaces.toDouble/totalCups.toDouble
@@ -183,7 +183,7 @@ In order for a tournament to end up with only 2 participants in the final, the n
 ![](https://github.com/Viral1101/big_data/blob/master/Spark_Lab1/Documentation/years.PNG)
 
 ### How many years has it been since the men's USA team has placed?
-The dataset most likely represents Men's World Cup data, as the Women's USA team won in 2016 and they switch every two years between sexes. So, how long has it been since the Men's USA team has placed, at all? This needs to find the max year in which USA placed and subtract that from the current year.
+The dataset most likely represents Men's World Cup data, as the Women's USA team won in 2016 and they switch every two years between sexes. So, how long has it been since the Men's USA team has placed, at all? This needs to find the max year in which USA placed and subtract that from the current year. (See previous question for results)
 ```scala
     df.select("Year", "Winner", "Second", "Third", "Fourth")
       .where("Winner like 'USA' OR Second like 'USA' OR Third like 'USA' OR Fourth like 'USA'")
