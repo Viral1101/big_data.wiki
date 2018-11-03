@@ -183,7 +183,7 @@ In order for a tournament to end up with only 2 participants in the final, the n
 ![](https://github.com/Viral1101/big_data/blob/master/Spark_Lab1/Documentation/years.PNG)
 
 ### How many years has it been since the men's USA team has placed?
-The dataset most likely represents Men's World Cup data, as the Women's USA team won in 2016 and they switch every two years between sexes. So, how long has it been since the Men's USA team has placed, at all? This needs to find the max year in which USA placed and subtract that from the current year. (See previous question for results)
+The dataset most likely represents Men's World Cup data, as the Women's USA team won in 2015. So, how long has it been since the Men's USA team has placed, at all? This needs to find the max year in which USA placed and subtract that from the current year. (See previous question for results)
 ```scala
     df.select("Year", "Winner", "Second", "Third", "Fourth")
       .where("Winner like 'USA' OR Second like 'USA' OR Third like 'USA' OR Fourth like 'USA'")
